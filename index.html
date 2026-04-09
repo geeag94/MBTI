@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 성격 유형 검사</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 시작 페이지 -->
+        <div id="start-page" class="page active">
+            <div class="character">🌟</div>
+            <h1>MBTI 성격 유형 검사</h1>
+            <p class="subtitle">20개의 질문으로 알아보는 나의 성격 유형</p>
+            <div class="info-box">
+                <p>✨ 4가지 지표로 분석</p>
+                <p>📊 상세한 결과 제공</p>
+                <p>🎯 총 20개의 질문</p>
+            </div>
+            <button class="btn-start" onclick="startTest()">검사 시작하기</button>
+        </div>
+
+        <!-- 질문 페이지 -->
+        <div id="question-page" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-text">
+                    <span id="current-num">1</span> / 20
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-number" id="question-category">E/I</div>
+                <h2 class="question-text" id="question-text">질문이 여기에 표시됩니다</h2>
+                
+                <div class="options">
+                    <button class="option-btn left" id="option-a" onclick="selectAnswer('A')">
+                        <span class="option-label">A</span>
+                        <span class="option-text" id="option-a-text">선택지 A</span>
+                    </button>
+                    
+                    <div class="or">또는</div>
+                    
+                    <button class="option-btn right" id="option-b" onclick="selectAnswer('B')">
+                        <span class="option-label">B</span>
+                        <span class="option-text" id="option-b-text">선택지 B</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn-prev" id="btn-prev" onclick="previousQuestion()" disabled>← 이전</button>
+                <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>다음 →</button>
+            </div>
+        </div>
+
+        <!-- 결과 페이지 -->
+        <div id="result-page" class="page">
+            <div class="result-header">
+                <div class="character-image-container">
+                    <img id="result-character-img" class="character-image" src="" alt="MBTI Character" style="display: none;">
+                    <div class="character-big" id="result-character">🎉</div>
+                </div>
+                <h1>당신의 MBTI 유형은</h1>
+                <div class="mbti-type" id="mbti-type">INFJ</div>
+                <div class="mbti-title" id="mbti-title">옹호자</div>
+            </div>
+
+            <div class="indicators">
+                <h3>4가지 지표 분석</h3>
+                <div class="indicator" id="indicator-ei">
+                    <div class="indicator-label">
+                        <span>외향 (E)</span>
+                        <span>내향 (I)</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="fill-ei"></div>
+                        <div class="indicator-marker" id="marker-ei"></div>
+                    </div>
+                    <div class="indicator-value" id="value-ei">E 60% / I 40%</div>
+                </div>
+
+                <div class="indicator" id="indicator-sn">
+                    <div class="indicator-label">
+                        <span>감각 (S)</span>
+                        <span>직관 (N)</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="fill-sn"></div>
+                        <div class="indicator-marker" id="marker-sn"></div>
+                    </div>
+                    <div class="indicator-value" id="value-sn">S 45% / N 55%</div>
+                </div>
+
+                <div class="indicator" id="indicator-tf">
+                    <div class="indicator-label">
+                        <span>사고 (T)</span>
+                        <span>감정 (F)</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="fill-tf"></div>
+                        <div class="indicator-marker" id="marker-tf"></div>
+                    </div>
+                    <div class="indicator-value" id="value-tf">T 30% / F 70%</div>
+                </div>
+
+                <div class="indicator" id="indicator-jp">
+                    <div class="indicator-label">
+                        <span>판단 (J)</span>
+                        <span>인식 (P)</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="fill-jp"></div>
+                        <div class="indicator-marker" id="marker-jp"></div>
+                    </div>
+                    <div class="indicator-value" id="value-jp">J 80% / P 20%</div>
+                </div>
+            </div>
+
+            <div class="result-detail">
+                <h3>유형 특성</h3>
+                <div class="traits" id="traits">
+                    <!-- 동적으로 채워짐 -->
+                </div>
+
+                <h3>추천 직업</h3>
+                <div class="careers" id="careers">
+                    <!-- 동적으로 채워짐 -->
+                </div>
+
+                <h3>유명인</h3>
+                <div class="famous" id="famous">
+                    <!-- 동적으로 채워짐 -->
+                </div>
+
+                <div class="compatibility-section">
+                    <h3>💕 MBTI 궁합</h3>
+                    <div class="compatibility-list" id="compatibility-list">
+                        <!-- 동적으로 채워짐 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-share" onclick="shareResult()">📤 결과 공유하기</button>
+                <button class="btn-restart" onclick="restartTest()">🔄 다시 검사하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
